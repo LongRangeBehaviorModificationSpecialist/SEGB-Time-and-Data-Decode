@@ -161,7 +161,12 @@ def parse_datetime(datetime_string: str, assumed_tz) -> datetime:
     return parsed.astimezone(timezone.utc)
 
 
-def encode_timestamp(datetime_string: str, interpret: str, assumed_tz, tz_label: str) -> dict:
+def encode_timestamp(
+        datetime_string: str, 
+        interpret: str, 
+        assumed_tz, 
+        tz_label: str
+) -> dict:
     """Encode a single datetime string as a hex-encoded SEGB timestamp.
 
     Raises ValueError with a user-friendly message on unparsable input
