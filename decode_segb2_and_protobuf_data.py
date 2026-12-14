@@ -226,7 +226,7 @@ def read_segb2_stream(stream: typing.BinaryIO) -> typing.Iterable[Segb2Entry]:
     # To read the records, in order, get to the end of the header:
     stream.seek(HEADER_LENGTH, os.SEEK_SET)
 
-    # go through the trailer list in order of offset:
+    # Go through the trailer list in order of offset
     trailer_list.sort(key=lambda x: x.end_offset)
     previous_entry: typing.Optional[Segb2Entry] = None
     for trailer_entry in trailer_list:
@@ -260,7 +260,7 @@ def read_segb2_stream(stream: typing.BinaryIO) -> typing.Iterable[Segb2Entry]:
         )
         crc32_calculated = calculated_crc = zlib.crc32(data)
 
-        # align to 4 bytes
+        # Align to 4 bytes
         if (remainder := trailer_entry.end_offset % 4) != 0:
             stream.seek(4 - remainder, os.SEEK_CUR)
 
@@ -293,7 +293,9 @@ def read_segb2_file(
         yield from read_segb2_stream(f)
 
 
-def try_decode_protobuf(data: bytes) -> tuple[typing.Any, typing.Any, typing.Optional[str]]:
+def try_decode_protobuf(
+        data: bytes
+) -> tuple[typing.Any, typing.Any, typing.Optional[str]]:
     """
     Attempts to decode raw protobuf bytes using blackboxprotobuf.
 
